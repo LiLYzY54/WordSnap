@@ -143,6 +143,9 @@ WordSnap 版本：v1.2.1-beta.1（1.2.1，构建 4）
 
 ## 开发与构建
 
+main 分支当前包含 macOS 13+ 兼容预览源码；构建需要 Xcode 26+，
+构建工具版本与 App 的最低运行系统是不同要求。
+
 Xcode 工程不入库，由 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 从 `app/project.yml` 生成。
 
 ```bash
