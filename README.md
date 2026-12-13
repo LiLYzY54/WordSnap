@@ -136,15 +136,15 @@ WordSnap 版本：v1.2.1-beta.1（1.2.1，构建 4）
 
 ## 技术栈
 
-- Swift 5 + SwiftUI（macOS 26 Liquid Glass 质感）
+- Swift 5 + SwiftUI（macOS 13+；macOS 26+ 使用 Liquid Glass，旧系统使用 AppKit 毛玻璃）
 - 有道词典 JSON API（`dict.youdao.com/jsonapi`，免费无需 Key）
 - XcodeGen 构建工程
 - 全局快捷键：Carbon `RegisterEventHotKey`（可配置、可持久化）
 
 ## 开发与构建
 
-main 分支目前对应 macOS 26+ 正式版；兼容测试版源码位于 `v1.2.1-beta.1` 标签。
-两者均需 Xcode 26+ 构建，构建工具版本与 App 的最低运行系统是不同要求。
+main 分支当前包含 macOS 13+ 兼容预览源码；构建需要 Xcode 26+，
+构建工具版本与 App 的最低运行系统是不同要求。
 
 Xcode 工程不入库，由 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 从 `app/project.yml` 生成。
 
@@ -175,18 +175,24 @@ node --test obsidian-plugin/tests/*.test.cjs
 改构建配置请编辑 `app/project.yml` 后在 `app/` 下执行 `xcodegen generate`，
 不要手工编辑工程文件。架构细节见 `SPEC.md`。
 
-如需从源码构建 macOS 13+ 兼容测试版，在仓库目录执行：
+构建仍需 Xcode 26+（使用 Liquid Glass SDK），运行只需 macOS 13+。
+默认构建同时包含 Apple Silicon 和 Intel；最低系统版本由 `MACOSX_DEPLOYMENT_TARGET`
+统一控制，生成的 Info.plist 自动使用同一值。
+
+在新系统预览旧版毛玻璃（仅 Debug 构建生效）：
 
 ```bash
-git checkout v1.2.1-beta.1
-./scripts/setup.sh
+WORDSNAP_TRADITIONAL_MATERIAL=1 WORDSNAP_AUTOSHOW=lookup \
+  ~/Library/Developer/Xcode/WordSnap/DerivedData/Build/Products/Debug/WordSnap.app/Contents/MacOS/WordSnap
 ```
 
-兼容测试版的最低部署版本为 macOS 13.0，旧系统运行情况仍待实测。
+转为正式版前仍需在 macOS 13 真机或虚拟机验证启动、快捷键、查词、发音、保存/撤销、
+设置与登录启动；新系统上的兼容分支测试不能代替旧系统实测。
+Xcode 26 的 XCTest 运行库要求 macOS 14+，因此测试包以 14 为最低版本，App 仍以 13 为最低版本。
 
 ## 注意
 
-- 正式版 v1.2.0 需要 macOS 26+；兼容测试版 v1.2.1-beta.1 以 macOS 13+ 为目标，尚未在旧系统实测
+- 当前源码需要 macOS 13 及以上；已发布的 v1.2.0 安装包仍需要 macOS 26 及以上
 - 应用为常驻辅助进程（LSUIElement），不会出现在 Dock；快捷键无效时请检查系统设置中的应用权限
 
 ## 数据与网络
